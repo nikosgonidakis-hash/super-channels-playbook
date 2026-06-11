@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super — Channels Playbook</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--red:#FD0104;--dark:#181020;--white:#fff;--gray:#f2f2f2;}
+body{font-family:'Barlow',Arial,sans-serif;background:#f2f2f2;}
+.wrap{max-width:900px;margin:0 auto;overflow:hidden;box-shadow:0 8px 48px rgba(0,0,0,0.12);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* PITCH ANIMATIONS */
+@keyframes kickoff{from{opacity:0;transform:scale(.6);}to{opacity:1;transform:scale(1);}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+@keyframes dash{to{stroke-dashoffset:-40;}}
+@keyframes fadeline{0%,100%{opacity:0.1}50%{opacity:0.35}}
+@keyframes drawfield{from{opacity:0;}to{opacity:1;}}
+.player{animation:kickoff .6s ease both,pulse 3s ease-in-out infinite;}
+.pitch-lines{animation:drawfield .8s ease both;}
+.flow-line{stroke-dasharray:6 4;animation:dash 2s linear infinite,fadeline 2s ease-in-out infinite;}
+
+/* HERO */
+.hero{background:var(--dark);padding:3.5rem 2.5rem 3rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,rgba(253,1,4,0.18) 1px,transparent 1px);background-size:22px 22px;}
+.hero-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);position:relative;margin-bottom:14px;display:block;}
+.hero-h{font-family:'Barlow Condensed',sans-serif;font-size:84px;font-weight:900;line-height:.88;color:var(--white);text-transform:uppercase;letter-spacing:-2px;position:relative;}
+.hero-h em{color:var(--red);font-style:normal;}
+.hero-rule{width:52px;height:3px;background:var(--red);margin:22px 0;position:relative;}
+.hero-quote{font-size:13px;font-style:italic;color:rgba(255,255,255,0.55);border-left:2px solid var(--red);padding:10px 16px;max-width:500px;position:relative;line-height:1.75;}
+
+/* SECTION */
+.sec{padding:3rem 2.5rem;}
+.sec.dark{background:var(--dark);}
+.sec.light{background:var(--gray);}
+.sec.white{background:var(--white);}
+.kicker{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;display:block;}
+.sec.dark .kicker{color:rgba(255,255,255,0.35);}
+.sec.light .kicker,.sec.white .kicker{color:var(--red);}
+.sec-h{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-1px;margin-bottom:2rem;}
+.sec.dark .sec-h{color:var(--white);}
+.sec.light .sec-h,.sec.white .sec-h{color:var(--dark);}
+
+/* CHANNEL CARDS */
+.ch-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem;}
+.ch-card{background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:20px 16px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.ch-card::before{content:'';position:absolute;inset:0;background:var(--red);opacity:0;transition:opacity .2s;}
+.ch-card:hover::before,.ch-card.sel::before{opacity:1;}
+.ch-card-inner{position:relative;z-index:1;}
+.ch-big-icon{font-size:36px;color:rgba(255,255,255,0.3);margin-bottom:10px;transition:color .2s;}
+.ch-card:hover .ch-big-icon,.ch-card.sel .ch-big-icon{color:var(--white);}
+.ch-name{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,0.6);margin-bottom:3px;transition:color .2s;}
+.ch-card:hover .ch-name,.ch-card.sel .ch-name{color:var(--white);}
+.ch-tagline{font-size:11px;color:rgba(255,255,255,0.35);font-style:italic;transition:color .2s;}
+.ch-card:hover .ch-tagline,.ch-card.sel .ch-tagline{color:rgba(255,255,255,0.75);}
+.ch-panel{display:none;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:1.5rem;animation:fadeUp .3s ease;}
+.ch-panel.show{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.ch-panel-title{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;text-transform:uppercase;color:var(--white);grid-column:1/-1;margin-bottom:.25rem;}
+.ch-panel-sub{font-size:12px;color:rgba(255,255,255,0.4);font-style:italic;grid-column:1/-1;margin-top:-.75rem;margin-bottom:.25rem;}
+.col-label{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;display:block;}
+.col-list{list-style:none;}
+.col-list li{font-size:13px;color:rgba(255,255,255,0.75);padding:5px 0;border-bottom:.5px solid rgba(255,255,255,0.08);display:flex;gap:8px;line-height:1.5;}
+.col-list li:last-child{border-bottom:none;}
+.col-list li::before{content:'—';color:var(--red);font-size:10px;margin-top:3px;flex-shrink:0;}
+
+/* MATRIX */
+.mx-hdr{background:var(--red);border-radius:6px;display:grid;grid-template-columns:200px 1fr auto;padding:10px 0;margin-bottom:2px;}
+.mx-hdr span{font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);padding:0 18px;}
+.mx-grid{display:grid;grid-template-columns:1fr;gap:2px;}
+.mx-row-vis{display:grid;grid-template-columns:200px 1fr auto;align-items:center;background:var(--white);border-radius:6px;overflow:hidden;transition:transform .15s;}
+.mx-row-vis:hover{transform:translateX(4px);}
+.mx-left{background:var(--dark);padding:14px 18px;display:flex;flex-direction:column;justify-content:center;min-height:60px;}
+.mx-ch-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.3px;color:var(--white);}
+.mx-ch-tag{font-size:10px;color:rgba(255,255,255,0.4);font-style:italic;margin-top:2px;}
+.mx-mid{padding:12px 16px;}
+.bdg{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin:2px 3px 2px 0;}
+.br{background:#fff0f0;color:#a00002;}
+.bd{background:#f0f0f4;color:#181020;}
+.mx-right{padding:12px 16px;font-size:11.5px;color:#888;border-left:.5px solid #eee;min-width:160px;}
+
+/* DOS DONTS */
+.dd-header{background:var(--dark);padding:2rem 2.5rem 1.5rem;}
+.dd-body{display:grid;grid-template-columns:1fr 1fr;}
+.dd-col{padding:2.5rem;}
+.dd-col.do{background:var(--red);}
+.dd-col.dont{background:var(--dark);}
+.dd-big{font-family:'Barlow Condensed',sans-serif;font-size:80px;font-weight:900;text-transform:uppercase;line-height:1;color:var(--white);opacity:.1;margin-bottom:1.5rem;letter-spacing:-2px;}
+.dd-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+.dd-item:last-child{margin-bottom:0;}
+.dd-icon-wrap{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:700;margin-top:1px;}
+.do .dd-icon-wrap{background:rgba(255,255,255,0.2);color:var(--white);}
+.dont .dd-icon-wrap{background:rgba(253,1,4,0.25);color:var(--red);}
+.dd-text{font-size:13px;color:rgba(255,255,255,0.85);line-height:1.55;}
+.dd-sub{font-size:11px;color:rgba(255,255,255,0.4);display:block;margin-top:3px;}
+
+/* PICK YOUR PLAYER */
+.picker-visual{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;margin-bottom:2px;}
+.pv-step{background:var(--white);padding:20px;text-align:center;position:relative;}
+.pv-step::after{content:'→';position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-size:18px;color:#ccc;z-index:2;}
+.pv-step:last-child::after{display:none;}
+.pv-num{width:32px;height:32px;border-radius:50%;background:var(--red);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+.pv-q{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--dark);margin-bottom:14px;line-height:1.2;}
+.pv-opts{display:flex;flex-direction:column;gap:6px;}
+.p-btn{font-family:'Barlow',sans-serif;font-size:11px;padding:7px 12px;border:.5px solid #ddd;border-radius:99px;cursor:pointer;background:#f8f8f8;color:var(--dark);transition:all .12s;text-align:left;}
+.p-btn:hover{background:#fff0f0;border-color:var(--red);color:var(--red);}
+.p-btn.on{background:var(--red);border-color:var(--red);color:var(--white);}
+.p-result-vis{background:var(--dark);padding:1.75rem 2rem;display:none;animation:fadeUp .3s ease;}
+.p-result-vis.show{display:flex;align-items:center;gap:2rem;}
+.p-res-arrow{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:900;color:var(--red);line-height:1;flex-shrink:0;}
+.p-res-label{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--red);display:block;margin-bottom:6px;}
+.p-res-ch{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;text-transform:uppercase;color:var(--white);display:block;margin-bottom:6px;letter-spacing:-.5px;line-height:1;}
+.p-res-why{font-size:13px;color:rgba(255,255,255,0.6);line-height:1.65;}
+.p-reset{font-family:'Barlow',sans-serif;font-size:11px;padding:5px 14px;border:.5px solid rgba(255,255,255,0.15);border-radius:99px;cursor:pointer;background:transparent;color:rgba(255,255,255,0.35);margin-top:10px;display:block;transition:color .12s;}
+.p-reset:hover{color:var(--white);}
+
+/* PRINCIPLES */
+.pr-header{background:var(--dark);padding:2rem 2.5rem 1.5rem;}
+.pr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.08);}
+.pr-card{background:var(--dark);padding:22px 18px;border-top:3px solid var(--red);}
+.pr-num{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:var(--red);line-height:1;margin-bottom:8px;}
+.pr-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#fff;margin-bottom:6px;}
+.pr-desc{font-size:11.5px;color:rgba(255,255,255,0.7);line-height:1.6;}
+
+/* FOOTER */
+.footer{background:var(--red);padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;}
+.footer-logo{display:flex;align-items:center;}
+.footer-right{text-align:right;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.55);}
+.footer-right strong{display:block;color:rgba(255,255,255,.9);font-size:13px;letter-spacing:0;}
+
+@media(max-width:600px){
+  .hero-h{font-size:52px;}
+  .ch-cards,.picker-visual,.pr-grid{grid-template-columns:1fr 1fr;}
+  .dd-body,.ch-panel.show,.mx-hdr,.mx-row-vis{grid-template-columns:1fr;}
+  .mx-right,.pv-step::after{display:none;}
+  .sec{padding:2rem 1.25rem;}
+  .dd-col{padding:1.5rem;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <!-- Super logo on dark: red on dark — approved brand treatment -->
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;position:relative;" class="reveal">
+    <svg height="22" viewBox="0 0 120 34" xmlns="http://www.w3.org/2000/svg" aria-label="Super">
+      <text x="1" y="27" font-family="Arial Black, Arial" font-weight="900" font-size="30" fill="#FD0104" letter-spacing="-1">SUPER</text>
+    </svg>
+    <span style="font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);">Technologies · Employee Comms · June 2026</span>
+  </div>
+  <div class="hero-h reveal">Channels<br><em>Playbook</em></div>
+  <div class="hero-rule reveal"></div>
+  <div class="hero-quote reveal">"Every great manager knows that winning isn't just about having the right players — it's about knowing when and how to use them."</div>
+</div>
+
+<!-- ANIMATED PITCH -->
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;background:#1a5c2e;">
+  <defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g class="pitch-lines">
+    <rect x="1" y="1" width="698" height="218" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <line x1="350" y1="1" x2="350" y2="219" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <circle cx="350" cy="110" r="44" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <rect x="1" y="65" width="80" height="90" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <rect x="619" y="65" width="80" height="90" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    <rect x="1" y="88" width="28" height="44" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <rect x="671" y="88" width="28" height="44" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+    <text x="350" y="26" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-size="10" font-family="'Barlow Condensed',Arial" font-weight="700" letter-spacing="3">THE PITCH — OUR CHANNELS ECOSYSTEM</text>
+    <text x="14" y="208" fill="rgba(255,255,255,0.28)" font-size="8" font-family="Arial" font-weight="700" letter-spacing="1">REAL-TIME</text>
+    <text x="628" y="208" fill="rgba(255,255,255,0.28)" font-size="8" font-family="Arial" font-weight="700" letter-spacing="1">STRUCTURED</text>
+  </g>
+  <line class="flow-line" x1="148" y1="99" x2="200" y2="72" stroke="rgba(253,1,4,0.4)" stroke-width="1.5" style="animation-delay:0s"/>
+  <line class="flow-line" x1="148" y1="121" x2="200" y2="153" stroke="rgba(253,1,4,0.4)" stroke-width="1.5" style="animation-delay:.4s"/>
+  <line class="flow-line" x1="254" y1="70" x2="444" y2="64" stroke="rgba(255,255,255,0.2)" stroke-width="1" style="animation-delay:.8s"/>
+  <line class="flow-line" x1="254" y1="158" x2="444" y2="158" stroke="rgba(255,255,255,0.2)" stroke-width="1" style="animation-delay:1.2s"/>
+  <line class="flow-line" x1="500" y1="72" x2="551" y2="95" stroke="rgba(255,255,255,0.2)" stroke-width="1" style="animation-delay:1.6s"/>
+  <line class="flow-line" x1="500" y1="156" x2="551" y2="126" stroke="rgba(255,255,255,0.2)" stroke-width="1" style="animation-delay:2s"/>
+  <g class="player" style="animation-delay:.1s;transform-origin:118px 110px;">
+    <circle cx="118" cy="110" r="30" fill="#FD0104" opacity=".95" filter="url(#glow)"/>
+    <text x="118" y="104" text-anchor="middle" fill="#fff" font-size="7" font-family="Arial" font-weight="700">TOWN HALLS</text>
+    <text x="118" y="113" text-anchor="middle" fill="#fff" font-size="7" font-family="Arial" font-weight="700">&amp; ALL HANDS</text>
+  </g>
+  <g class="player" style="animation-delay:.25s;transform-origin:228px 62px;">
+    <circle cx="228" cy="62" r="26" fill="#FD0104" opacity=".95"/>
+    <text x="228" y="65" text-anchor="middle" fill="#fff" font-size="7.5" font-family="Arial" font-weight="700">SLACK</text>
+  </g>
+  <g class="player" style="animation-delay:.33s;transform-origin:228px 110px;">
+    <circle cx="228" cy="110" r="26" fill="#FD0104" opacity=".95"/>
+    <text x="228" y="107" text-anchor="middle" fill="#fff" font-size="7" font-family="Arial" font-weight="700">ESPRESSO</text>
+    <text x="228" y="116" text-anchor="middle" fill="#fff" font-size="7" font-family="Arial" font-weight="700">NL</text>
+  </g>
+  <g class="player" style="animation-delay:.4s;transform-origin:228px 162px;">
+    <circle cx="228" cy="162" r="26" fill="#FD0104" opacity=".95"/>
+    <text x="228" y="159" text-anchor="middle" fill="#fff" font-size="7" font-family="Arial" font-weight="700">DIGITAL</text>
+    <text x="228" y="169" text-anchor="middle" fill="#fff" font-size="7" font-family="Arial" font-weight="700">SIGNAGE</text>
+  </g>
+  <g class="player" style="animation-delay:.55s;transform-origin:472px 62px;">
+    <circle cx="472" cy="62" r="26" fill="#181020" opacity=".96"/>
+    <text x="472" y="65" text-anchor="middle" fill="#fff" font-size="7.5" font-family="Arial" font-weight="700">NOTION</text>
+  </g>
+  <g class="player" style="animation-delay:.7s;transform-origin:472px 162px;">
+    <circle cx="472" cy="162" r="26" fill="#181020" opacity=".96"/>
+    <text x="472" y="159" text-anchor="middle" fill="#fff" font-size="7" font-family="Arial" font-weight="700">DIGITAL</text>
+    <text x="472" y="169" text-anchor="middle" fill="#fff" font-size="7" font-family="Arial" font-weight="700">SIGNAGE</text>
+  </g>
+  <g class="player" style="animation-delay:.85s;transform-origin:582px 110px;">
+    <circle cx="582" cy="110" r="30" fill="#181020" opacity=".96"/>
+    <text x="582" y="113" text-anchor="middle" fill="#fff" font-size="7.5" font-family="Arial" font-weight="700">EMAIL</text>
+  </g>
+  <!-- Workspace enablers shown as a support bar at the bottom, not as players -->
+  <rect x="110" y="193" width="480" height="22" rx="4" fill="rgba(0,0,0,0.45)" opacity=".9"/>
+  <text x="350" y="208" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="8" font-family="Arial" font-weight="700" letter-spacing="1">WORKSPACE ENABLERS — GOOGLE WORKSPACE · NOTION PRIVATE SPACE</text>
+  <circle r="6" fill="#fff" opacity=".9" filter="url(#glow)">
+    <animate attributeName="cx" values="350;228;472;228;582;472;350" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"/>
+    <animate attributeName="cy" values="110;62;62;162;110;162;110" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"/>
+  </circle>
+</svg>
+
+<!-- CHANNELS -->
+<div class="sec dark">
+  <span class="kicker reveal">01 — The Squad</span>
+  <div class="sec-h reveal">Our Channels</div>
+  <div class="ch-cards" style="grid-template-columns:repeat(3,1fr);">
+    <div class="ch-card sel reveal" onclick="showCh('espresso',this)"><div class="ch-card-inner"><div class="ch-big-icon"><i class="ti ti-news"></i></div><div class="ch-name">Espresso</div><div class="ch-tagline">The Team Talk</div></div></div>
+    <div class="ch-card reveal" style="transition-delay:.07s" onclick="showCh('townhall',this)"><div class="ch-card-inner"><div class="ch-big-icon"><i class="ti ti-users"></i></div><div class="ch-name">Town Halls &amp; All Hands</div><div class="ch-tagline">The Team Talk</div></div></div>
+    <div class="ch-card reveal" style="transition-delay:.14s" onclick="showCh('slack',this)"><div class="ch-card-inner"><div class="ch-big-icon"><i class="ti ti-hash"></i></div><div class="ch-name">Slack</div><div class="ch-tagline">The Locker Room</div></div></div>
+    <div class="ch-card reveal" style="transition-delay:.21s" onclick="showCh('notion',this)"><div class="ch-card-inner"><div class="ch-big-icon"><i class="ti ti-clipboard-list"></i></div><div class="ch-name">Notion</div><div class="ch-tagline">The Tactics Board</div></div></div>
+    <div class="ch-card reveal" style="transition-delay:.28s" onclick="showCh('email',this)"><div class="ch-card-inner"><div class="ch-big-icon"><i class="ti ti-mail"></i></div><div class="ch-name">Email</div><div class="ch-tagline">The Captain's Armband</div></div></div>
+    <div class="ch-card reveal" style="transition-delay:.35s" onclick="showCh('signage',this)"><div class="ch-card-inner"><div class="ch-big-icon"><i class="ti ti-device-tv"></i></div><div class="ch-name">Digital Signage</div><div class="ch-tagline">The Scoreboard</div></div></div>
+  </div>
+  <div class="ch-panel show" id="cp-espresso"><div class="ch-panel-title">Espresso — Our Global Newsletter</div><div class="ch-panel-sub">The Team Talk — Monthly stories and spotlights from across the business</div><div><span class="col-label">Purpose</span><ul class="col-list"><li>Monthly global newsletter featuring stories and spotlights from across all parts of the business</li><li>Aims to inform and inspire employees with spotlight stories from across markets and functions</li><li>Sets direction, builds culture, and creates space for connection</li></ul></div><div><span class="col-label">How to engage</span><ul class="col-list"><li>Read every monthly edition and spot the story from your business area</li><li>Stay informed about the latest things happening at Super</li><li>Submit feedback or ideas for content</li><li>Spread the word and encourage your colleagues to keep up</li></ul></div></div>
+  <div class="ch-panel" id="cp-townhall"><div class="ch-panel-title">Town Halls &amp; All Hands — The Team Talk</div><div class="ch-panel-sub">High-value quarterly events for strategic updates, milestones and recognition</div><div><span class="col-label">Purpose</span><ul class="col-list"><li>Strategic direction, milestones &amp; inspiration for the whole squad</li><li>CxO and senior leaders provide strategic updates (Town Hall or All-Hands depending on event structure)</li><li>Open dialogue, recognition moments, and connection across the business</li></ul></div><div><span class="col-label">How to engage</span><ul class="col-list"><li>Attend and engage where possible</li><li>Use to better understand the bigger picture and connect with different parts of the business</li><li>Submit questions via Slido or relevant tools</li><li>Follow up via appropriate channels if needed</li></ul></div></div>
+  <div class="ch-panel" id="cp-slack"><div class="ch-panel-title">Slack — The Locker Room</div><div class="ch-panel-sub">The heartbeat of the team. Real, fast and human.</div><div><span class="col-label">Use for</span><ul class="col-list"><li>Day-to-day discussions and quick updates</li><li>Team coordination and collaboration</li><li>Announcements within teams</li><li>Recognition and shout-outs</li></ul></div><div><span class="col-label">Key principles</span><ul class="col-list"><li>Private by default — go public with purpose</li><li>Assign clear channel ownership</li><li>Follow naming conventions consistently</li><li>Long-term project with 6–7+ people → channel; fewer → Group DM</li></ul></div></div>
+  <div class="ch-panel" id="cp-notion"><div class="ch-panel-title">Notion — The Tactics Board</div><div class="ch-panel-sub">Single source of truth. The strategy the team refers back to.</div><div><span class="col-label">Use for</span><ul class="col-list"><li>Company-wide news and key updates</li><li>Policies, processes, guidelines</li><li>Group-wide project overviews</li><li>Resources and reference materials</li></ul></div><div><span class="col-label">Key principles</span><ul class="col-list"><li>Avoid storing key info in Slack or Email</li><li>Keep content clear and navigable</li><li>Link rather than duplicate across pages</li><li>Not for quick updates or informal discussion</li></ul></div></div>
+  <div class="ch-panel" id="cp-email"><div class="ch-panel-title">Email — The Captain's Armband</div><div class="ch-panel-sub">Reserved for moments that carry real weight.</div><div><span class="col-label">Purpose</span><ul class="col-list"><li>Reserved for urgent or critical business communication &amp; newsletters</li><li>Org changes, M&amp;A, legal updates, business milestones</li><li>High-impact information that needs strong visibility and clarity</li></ul></div><div><span class="col-label">Remember</span><ul class="col-list"><li>Not every player wears the armband</li><li>When you send an email, make it count</li><li>Don't use for urgent discussions — use Slack</li><li>Don't use it for things that belong in the Locker Room</li></ul></div></div>
+  <div class="ch-panel" id="cp-signage"><div class="ch-panel-title">Digital Signage — The Scoreboard</div><div class="ch-panel-sub">Surfaces what matters, at a glance, to everyone in the ground.</div><div><span class="col-label">Content types</span><ul class="col-list"><li>Campaigns and key initiatives</li><li>Recognition and achievements</li><li>New joiners and internal moves</li><li>People &amp; Culture moments and events</li></ul></div><div><span class="col-label">Format rules</span><ul class="col-list"><li>One clear message per slide, readable in 3–5 seconds</li><li>Static: JPG/PNG · Motion: MP4/GIF (max 6–8 sec)</li><li>1920×1080px (16:9 landscape), max 10–15MB</li><li>Bold, high-contrast visuals — minimal text</li></ul></div></div>
+</div>
+
+<!-- WORKSPACE ENABLERS -->
+<div style="background:#181020;padding:0 2.5rem 2.5rem;">
+  <div style="border-top:0.5px solid rgba(255,255,255,0.1);padding-top:1.5rem;margin-bottom:1.25rem;">
+    <span style="font-family:'Barlow Condensed',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.25);display:block;margin-bottom:6px;" class="reveal">Workspace Enablers — Not channels, but where the work happens</span>
+    <p style="font-size:12px;color:rgba(255,255,255,0.35);line-height:1.65;max-width:540px;" class="reveal">These are not communication channels. They're the environments where individual and collaborative work actually gets done — think of them as the Training Ground and Dressing Room, not the pitch.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div class="reveal" style="background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px;cursor:pointer;transition:background .2s;" onclick="toggleEnabler('gws',this)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <i class="ti ti-brand-google" style="font-size:22px;color:rgba(255,255,255,0.3);"></i>
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:900;text-transform:uppercase;color:rgba(255,255,255,0.5);letter-spacing:.5px;">Google Workspace</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.25);font-style:italic;">The Training Ground</div>
+        </div>
+        <i class="ti ti-chevron-down" style="font-size:14px;color:rgba(255,255,255,0.2);margin-left:auto;transition:transform .2s;" id="chev-gws"></i>
+      </div>
+      <p style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">Essential preparation happens here, but the actual match — communication and alignment — takes place through the right channels. Always link back to content rather than communicating through it directly.</p>
+      <div id="exp-gws" style="display:none;margin-top:12px;padding-top:12px;border-top:0.5px solid rgba(255,255,255,0.08);">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div><span style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px;">How it's used</span><ul style="list-style:none;"><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;border-bottom:.5px solid rgba(255,255,255,0.06);display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Creating and editing documents collaboratively</li><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;border-bottom:.5px solid rgba(255,255,255,0.06);display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Storing and organising files</li><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Maintaining structured information</li></ul></div>
+          <div><span style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px;">When to use what</span><ul style="list-style:none;"><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;border-bottom:.5px solid rgba(255,255,255,0.06);display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Slides → Town Halls, live events, deep-dives</li><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;border-bottom:.5px solid rgba(255,255,255,0.06);display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Docs → strategies, comms plans, note-taking</li><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Not a communication channel</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:.1s;background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px;cursor:pointer;transition:background .2s;" onclick="toggleEnabler('np',this)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <i class="ti ti-lock" style="font-size:22px;color:rgba(255,255,255,0.3);"></i>
+        <div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:900;text-transform:uppercase;color:rgba(255,255,255,0.5);letter-spacing:.5px;">Notion Private Space</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.25);font-style:italic;">The Dressing Room</div>
+        </div>
+        <i class="ti ti-chevron-down" style="font-size:14px;color:rgba(255,255,255,0.2);margin-left:auto;transition:transform .2s;" id="chev-np"></i>
+      </div>
+      <p style="font-size:12px;color:rgba(255,255,255,0.4);line-height:1.6;">This is where you get your head straight and prepare your contribution — but the actual game happens when you bring it into shared channels and collaborative spaces.</p>
+      <div id="exp-np" style="display:none;margin-top:12px;padding-top:12px;border-top:0.5px solid rgba(255,255,255,0.08);">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div><span style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px;">Purpose</span><ul style="list-style:none;"><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;border-bottom:.5px solid rgba(255,255,255,0.06);display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Personal thinking and organisation space</li><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;border-bottom:.5px solid rgba(255,255,255,0.06);display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Draft, structure, and develop ideas before sharing</li><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Refine before publishing or communicating</li></ul></div>
+          <div><span style="font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);display:block;margin-bottom:8px;">Important to note</span><ul style="list-style:none;"><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;border-bottom:.5px solid rgba(255,255,255,0.06);display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Not a replacement for shared documentation</li><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;border-bottom:.5px solid rgba(255,255,255,0.06);display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Keep out of the shared intranet</li><li style="font-size:12px;color:rgba(255,255,255,0.6);padding:4px 0;display:flex;gap:6px;"><span style="color:var(--red);font-size:10px;margin-top:3px;">—</span>Move to shared spaces when content is final</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MATRIX -->
+<div class="sec white" style="padding-bottom:0;">
+  <span class="kicker reveal">02 — The Formation</span>
+  <div class="sec-h reveal">Channel Matrix</div>
+  <div class="mx-hdr reveal"><span>Channel</span><span>Content type</span><span style="min-width:160px;padding:0 16px;">Not for</span></div>
+  <div class="mx-grid" style="margin-top:2px;margin-bottom:2.5rem;">
+    <div class="mx-row-vis reveal"><div class="mx-left"><div class="mx-ch-name">Espresso</div><div class="mx-ch-tag">The Team Talk</div></div><div class="mx-mid"><span class="bdg br">Monthly newsletter</span><span class="bdg br">Stories</span><span class="bdg br">Spotlights</span></div><div class="mx-right">Urgent comms, team coordination, quick updates</div></div>
+    <div class="mx-row-vis reveal" style="transition-delay:.04s"><div class="mx-left"><div class="mx-ch-name">Town Halls &amp; All Hands</div><div class="mx-ch-tag">The Team Talk</div></div><div class="mx-mid"><span class="bdg br">Strategic updates</span><span class="bdg br">Milestones</span><span class="bdg br">Q&amp;A</span></div><div class="mx-right">Day-to-day updates, team coordination</div></div>
+    <div class="mx-row-vis reveal" style="transition-delay:.08s"><div class="mx-left"><div class="mx-ch-name">Slack</div><div class="mx-ch-tag">The Locker Room</div></div><div class="mx-mid"><span class="bdg br">Quick updates</span><span class="bdg br">Team chat</span><span class="bdg br">Recognition</span></div><div class="mx-right">Documentation, sensitive info, long-term reference</div></div>
+    <div class="mx-row-vis reveal" style="transition-delay:.12s"><div class="mx-left"><div class="mx-ch-name">Notion</div><div class="mx-ch-tag">The Tactics Board</div></div><div class="mx-mid"><span class="bdg br">Policies</span><span class="bdg br">Processes</span><span class="bdg br">Guidelines</span></div><div class="mx-right">Quick updates, informal discussions</div></div>
+    <div class="mx-row-vis reveal" style="transition-delay:.16s"><div class="mx-left"><div class="mx-ch-name">Email</div><div class="mx-ch-tag">Captain's Armband</div></div><div class="mx-mid"><span class="bdg bd">Org changes</span><span class="bdg bd">M&amp;A</span><span class="bdg bd">Legal</span></div><div class="mx-right">Urgent discussions, everyday updates</div></div>
+    <div class="mx-row-vis reveal" style="transition-delay:.2s"><div class="mx-left"><div class="mx-ch-name">Digital Signage</div><div class="mx-ch-tag">The Scoreboard</div></div><div class="mx-mid"><span class="bdg br">Events</span><span class="bdg br">Achievements</span><span class="bdg br">Campaigns</span></div><div class="mx-right">Detailed info or anything requiring action</div></div>
+  </div>
+  <div class="reveal" style="background:#f8f8f8;border-radius:6px;padding:12px 16px;display:flex;gap:10px;align-items:flex-start;margin-bottom:2.5rem;">
+    <i class="ti ti-info-circle" style="color:var(--red);font-size:16px;margin-top:1px;flex-shrink:0;"></i>
+    <p style="font-size:12px;color:#666;line-height:1.65;"><strong style="color:var(--dark);">Google Workspace &amp; Notion Private Space</strong> are workspace enablers, not channels. They support how work gets done but communication and alignment always happen through the channels above. See the Workspace Enablers section in The Channels tab for full details.</p>
+  </div>
+</div>
+
+<!-- DOS DONTS -->
+<div>
+  <div class="dd-header">
+    <span class="kicker reveal" style="color:rgba(255,255,255,0.35);">03 — Small changes, big difference</span>
+    <div class="sec-h reveal" style="color:var(--white);margin-bottom:0;">Do's &amp; Don'ts</div>
+  </div>
+  <div class="dd-body">
+    <div class="dd-col do">
+      <div class="dd-big">Do</div>
+      <div class="dd-item reveal"><div class="dd-icon-wrap">✓</div><div class="dd-text">Share once in the most relevant channel<span class="dd-sub">Most relevant Slack channel, Email for broader reach</span></div></div>
+      <div class="dd-item reveal" style="transition-delay:.07s"><div class="dd-icon-wrap">✓</div><div class="dd-text">Choose channel based on audience and purpose<span class="dd-sub">Slack, Email, Notion, Screens — pick the right one</span></div></div>
+      <div class="dd-item reveal" style="transition-delay:.14s"><div class="dd-icon-wrap">✓</div><div class="dd-text">Keep messages short, clear, and focused<span class="dd-sub">Slack, Email</span></div></div>
+      <div class="dd-item reveal" style="transition-delay:.21s"><div class="dd-icon-wrap">✓</div><div class="dd-text">Store key info in the appropriate place<span class="dd-sub">Notion + Slack to reference</span></div></div>
+      <div class="dd-item reveal" style="transition-delay:.28s"><div class="dd-icon-wrap">✓</div><div class="dd-text">Use screens for awareness that needs no action<span class="dd-sub">Digital Signage</span></div></div>
+    </div>
+    <div class="dd-col dont">
+      <div class="dd-big">Don't</div>
+      <div class="dd-item reveal"><div class="dd-icon-wrap">✗</div><div class="dd-text">Post the same update across multiple channels<span class="dd-sub">Avoid cross-posting Slack + Email + multiple channels</span></div></div>
+      <div class="dd-item reveal" style="transition-delay:.07s"><div class="dd-icon-wrap">✗</div><div class="dd-text">Post without considering who the message is for<span class="dd-sub">All channels</span></div></div>
+      <div class="dd-item reveal" style="transition-delay:.14s"><div class="dd-icon-wrap">✗</div><div class="dd-text">Use Slack as a documentation tool<span class="dd-sub">Slack ≠ Notion</span></div></div>
+      <div class="dd-item reveal" style="transition-delay:.21s"><div class="dd-icon-wrap">✗</div><div class="dd-text">Share confidential info in fast-paced channels<span class="dd-sub">Slack</span></div></div>
+      <div class="dd-item reveal" style="transition-delay:.28s"><div class="dd-icon-wrap">✗</div><div class="dd-text">Use jargon for broad audiences<span class="dd-sub">All channels — keep it clear and accessible</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PICK YOUR PLAYER -->
+<div class="sec light">
+  <span class="kicker reveal">04 — Read the situation</span>
+  <div class="sec-h reveal">Pick Your Player</div>
+  <div class="picker-visual">
+    <div class="pv-step reveal">
+      <div class="pv-num">1</div>
+      <div class="pv-q">Who is this message for?</div>
+      <div class="pv-opts">
+        <button class="p-btn" onclick="pick('aud','everyone',this)">Everyone at Super</button>
+        <button class="p-btn" onclick="pick('aud','dept',this)">My department or team</button>
+        <button class="p-btn" onclick="pick('aud','specific',this)">A specific person or group</button>
+        <button class="p-btn" onclick="pick('aud','office',this)">Everyone in the office</button>
+      </div>
+    </div>
+    <div class="pv-step reveal" style="transition-delay:.1s">
+      <div class="pv-num">2</div>
+      <div class="pv-q">Does it require action or discussion?</div>
+      <div class="pv-opts">
+        <button class="p-btn" onclick="pick('act','yes',this)">Yes — needs a response</button>
+        <button class="p-btn" onclick="pick('act','discuss',this)">It will spark discussion</button>
+        <button class="p-btn" onclick="pick('act','no',this)">No — awareness only</button>
+      </div>
+    </div>
+    <div class="pv-step reveal" style="transition-delay:.2s">
+      <div class="pv-num">3</div>
+      <div class="pv-q">How long does this info need to live?</div>
+      <div class="pv-opts">
+        <button class="p-btn" onclick="pick('life','today',this)">Just today or this week</button>
+        <button class="p-btn" onclick="pick('life','weeks',this)">A few weeks</button>
+        <button class="p-btn" onclick="pick('life','forever',this)">Permanently</button>
+      </div>
+    </div>
+  </div>
+  <div class="p-result-vis" id="p-result">
+    <div class="p-res-arrow">→</div>
+    <div>
+      <span class="p-res-label">Your best channel</span>
+      <span class="p-res-ch" id="p-ch"></span>
+      <span class="p-res-why" id="p-why"></span>
+      <button class="p-reset" onclick="resetPicker()">↺ Start again</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRINCIPLES -->
+<div class="pr-header">
+  <span class="kicker reveal" style="color:rgba(255,255,255,0.35);">05 — The Foundation</span>
+  <div class="sec-h reveal" style="color:var(--white);margin-bottom:0;">Guiding Principles</div>
+</div>
+<div class="pr-grid">
+  <div class="pr-card reveal"><div class="pr-num">01</div><div class="pr-title">Intentionality first</div><div class="pr-desc">Always ask: is this the right channel for this message?</div></div>
+  <div class="pr-card reveal" style="transition-delay:.06s"><div class="pr-num">02</div><div class="pr-title">Audience awareness</div><div class="pr-desc">Consider who receives your message and adapt accordingly.</div></div>
+  <div class="pr-card reveal" style="transition-delay:.12s"><div class="pr-num">03</div><div class="pr-title">Owner mandate</div><div class="pr-desc">Every channel has an owner responsible for its health.</div></div>
+  <div class="pr-card reveal" style="transition-delay:.18s"><div class="pr-num">04</div><div class="pr-title">Signal over noise</div><div class="pr-desc">Only share what requires action or genuine awareness.</div></div>
+  <div class="pr-card reveal" style="transition-delay:.24s"><div class="pr-num">05</div><div class="pr-title">Private by default</div><div class="pr-desc">Start private. Go public only when there's clear broad value.</div></div>
+  <div class="pr-card reveal" style="transition-delay:.30s"><div class="pr-num">06</div><div class="pr-title">One source of truth</div><div class="pr-desc">Long-term information lives in Notion, not in chat.</div></div>
+  <div class="pr-card reveal" style="transition-delay:.36s"><div class="pr-num">07</div><div class="pr-title">Governance is shared</div><div class="pr-desc">Maintaining clean channels is everyone's responsibility.</div></div>
+  <div class="pr-card reveal" style="transition-delay:.42s"><div class="pr-num">08</div><div class="pr-title">Findability</div><div class="pr-desc">The right info in the right place, every time.</div></div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div>
+    <!-- Super logo: white on red background — approved brand treatment -->
+    <div class="footer-logo">
+      <svg height="36" viewBox="0 0 160 40" xmlns="http://www.w3.org/2000/svg" aria-label="Super">
+        <text x="2" y="32" font-family="Arial Black, Arial" font-weight="900" font-size="36" fill="#ffffff" letter-spacing="0" style="font-style:normal;">SUPER</text>
+      </svg>
+    </div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-top:2px;">Technologies</div>
+  </div>
+  <div class="footer-right"><strong>Channels Playbook</strong>June 2026</div>
+</div>
+
+</div>
+<script>
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const chData={
+  espresso:{title:'Espresso — Our Global Newsletter',sub:'The Team Talk — Monthly stories and spotlights from across the business',a:'Purpose',b:'How to engage',use:['Monthly global newsletter featuring stories and spotlights from across the business','Aims to inform and inspire with spotlight stories from across markets and functions','Sets direction, builds culture, and creates space for connection'],how:['Read every monthly edition and spot the story from your business area','Stay informed about the latest things happening at Super','Submit feedback or ideas for content','Spread the word and encourage your colleagues to keep up']},
+  townhall:{title:'Town Halls & All Hands — The Team Talk',sub:'High-value quarterly events for strategic updates, milestones and recognition',a:'Purpose',b:'How to engage',use:['Strategic direction, milestones & inspiration for the whole squad','CxO and senior leaders provide updates (Town Hall or All-Hands depending on event structure)','Open dialogue, recognition moments, and connection across the business'],how:['Attend and engage where possible','Use to better understand the bigger picture and connect with different parts of the business','Submit questions via Slido or relevant tools','Follow up via appropriate channels if needed']},
+  slack:{title:'Slack — The Locker Room',sub:'The heartbeat of the team. Real, fast and human.',a:'Use for',b:'Key principles',use:['Day-to-day discussions and quick updates','Team coordination and collaboration','Announcements within teams','Recognition and shout-outs'],how:['Private by default — go public with purpose','Assign clear channel ownership','Follow naming conventions consistently','Long-term project with 6–7+ people → channel; fewer → Group DM']},
+  notion:{title:'Notion — The Tactics Board',sub:'Single source of truth. The strategy the team refers back to.',a:'Use for',b:'Key principles',use:['Company-wide news and key updates','Policies, processes, guidelines','Group-wide project overviews','Resources and reference materials'],how:['Avoid storing key info in Slack or Email','Keep content clear and navigable','Link rather than duplicate across pages','Not for quick updates or informal discussion']},
+  email:{title:"Email — The Captain's Armband",sub:'Reserved for moments that carry real weight.',a:'Purpose',b:'Remember',use:['Reserved for urgent or critical business communication & newsletters','Org changes, M&A, legal updates, business milestones','High-impact information that needs strong visibility and clarity'],how:['Not every player wears the armband','When you send an email, make it count',"Don't use for urgent discussions — use Slack","Don't use it for things that belong in the Locker Room"]},
+  signage:{title:'Digital Signage — The Scoreboard',sub:'Surfaces what matters, at a glance, to everyone in the ground.',a:'Content types',b:'Format rules',use:['Campaigns and key initiatives','Recognition and achievements','New joiners and internal moves','People & Culture moments and events'],how:['One clear message per slide, readable in 3–5 seconds','Static: JPG/PNG · Motion: MP4/GIF (max 6–8 sec)','1920×1080px (16:9 landscape), max 10–15MB','Bold, high-contrast visuals — minimal text']},
+  gws:{title:'Google Workspace — The Training Ground',sub:"Where the work gets done. Not where the game is played.",a:"How it's used",b:'Important to note',use:['Creating and editing documents collaboratively','Storing and organising files','Sharing working materials across teams','Maintaining structured information (docs, trackers, templates)'],how:['Not a communication channel — supports how we work',"Always link back, don't communicate through it directly",'Google Slides → Town Halls, live events, SME deep-dives','Google Docs → strategies, comms plans, note-taking, retros']},
+  'notion-private':{title:'Notion Private Space — The Dressing Room',sub:"Where you prepare yourself — not where the team aligns.",a:'Purpose',b:'Important to note',use:['Personal thinking and organisation space for individuals','Draft, structure, and develop ideas before sharing','Get your head straight and prepare your contribution','Refine and develop before publishing or communicating'],how:['Not a replacement for shared documentation or team alignment','The actual game happens when you bring it into shared channels','Keep private working spaces out of the shared intranet','Always move to shared spaces when content is final and ready']}
+};
+function showCh(id,card){
+  document.querySelectorAll('.ch-card').forEach(c=>c.classList.remove('sel'));
+  document.querySelectorAll('.ch-panel').forEach(p=>p.classList.remove('show'));
+  card.classList.add('sel');
+  const d=chData[id],panel=document.getElementById('cp-'+id);
+  panel.querySelector('.ch-panel-title').textContent=d.title;
+  panel.querySelector('.ch-panel-sub').textContent=d.sub;
+  const cols=panel.querySelectorAll('div:not(.ch-panel-title):not(.ch-panel-sub)');
+  cols[0].querySelector('.col-label').textContent=d.a;
+  cols[0].querySelector('.col-list').innerHTML=d.use.map(t=>`<li>${t}</li>`).join('');
+  cols[1].querySelector('.col-label').textContent=d.b;
+  cols[1].querySelector('.col-list').innerHTML=d.how.map(t=>`<li>${t}</li>`).join('');
+  panel.classList.add('show');
+}
+const picks={};
+function pick(type,val,btn){
+  picks[type]=val;
+  btn.closest('.pv-opts').querySelectorAll('.p-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const a=picks.aud,c=picks.act,l=picks.life;
+  if(!a||!c||!l)return;
+  let ch,why;
+  if(a==='office'){ch='Digital Signage';why='Perfect for ambient in-office awareness that requires no action. One message, instantly visible to everyone in the building.';}
+  else if(l==='forever'){ch='Notion';why='Long-term information belongs on the Tactics Board — searchable, structured, and referenced over time. Not buried in chat.';}
+  else if(a==='everyone'&&c==='no'){ch='Espresso Newsletter';why="Broad awareness with no action needed. Espresso is our global newsletter — the right home for company-wide updates that inform but don't require a response.";}
+  else if(a==='everyone'){ch='Email or Town Hall';why="Company-wide messages that need action or visibility belong in Email — the Captain's Armband — or Town Halls for strategic moments.";}
+  else if(a==='dept'&&l==='forever'){ch='Notion';why='Team-level content that needs to be referenced over time belongs on the Tactics Board, not buried in Slack.';}
+  else if(c==='discuss'){ch='Slack';why='Conversations and discussions belong in Slack. Use the most relevant channel and keep it focused.';}
+  else if(a==='specific'){ch='Slack DM or private channel';why='For focused work with a small group, a direct message or private channel keeps things clean without cluttering the sidebar.';}
+  else{ch='Slack';why='Day-to-day team updates and coordination belong in Slack — the heartbeat of the team.';}
+  document.getElementById('p-ch').textContent=ch;
+  document.getElementById('p-why').textContent=why;
+  document.getElementById('p-result').classList.add('show');
+}
+function toggleEnabler(id,card){
+  const exp=document.getElementById('exp-'+id);
+  const chev=document.getElementById('chev-'+id);
+  const open=exp.style.display==='block';
+  exp.style.display=open?'none':'block';
+  chev.style.transform=open?'':'rotate(180deg)';
+  card.style.background=open?'rgba(255,255,255,0.04)':'rgba(255,255,255,0.07)';
+}
+function resetPicker(){
+  Object.keys(picks).forEach(k=>delete picks[k]);
+  document.querySelectorAll('.p-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-result').classList.remove('show');
+}
+</script>
+</body>
+</html>
